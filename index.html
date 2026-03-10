@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علاج الإدمان — مساعدك الطبي الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f7f4;
+  --white: #ffffff;
+  --surface: #f8fffe;
+  --border: #d1e8e0;
+  --primary: #0a7c5c;
+  --primary-light: #13a87c;
+  --primary-soft: #e6f5f0;
+  --accent: #1565c0;
+  --accent-soft: #e3eeff;
+  --danger: #c0392b;
+  --danger-soft: #fdecea;
+  --text: #1a2e25;
+  --muted: #5a7a6e;
+  --gold: #b8860b;
+  --gold-soft: #fdf8e6;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  min-height: 100vh;
+}
+
+/* subtle dot pattern */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: radial-gradient(circle, rgba(10,124,92,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events:none; z-index:0;
+}
+
+.wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 18px; }
+
+/* ── HEADER ── */
+header {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 2px 16px rgba(10,124,92,0.08);
+  position:sticky; top:0; z-index:100;
+}
+
+.nav-inner {
+  max-width:900px; margin:0 auto; padding:0 18px;
+  display:flex; align-items:center; justify-content:space-between;
+  height:66px;
+}
+
+.logo {
+  display:flex; align-items:center; gap:12px;
+}
+
+.logo-icon {
+  width:46px; height:46px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  box-shadow: 0 4px 14px rgba(10,124,92,0.3);
+}
+
+.logo-text { line-height:1.2; }
+.logo-name {
+  font-family:'Amiri', serif;
+  font-size:20px; font-weight:700;
+  color: var(--primary);
+}
+.logo-sub { font-size:11px; color:var(--muted); letter-spacing:0.3px; }
+
+.emergency-btn {
+  background: var(--danger);
+  color:white;
+  border:none; border-radius:10px;
+  padding:9px 16px;
+  font-family:'Cairo',sans-serif;
+  font-size:13px; font-weight:700;
+  cursor:pointer;
+  display:flex; align-items:center; gap:6px;
+  transition:all 0.2s;
+  box-shadow: 0 3px 10px rgba(192,57,43,0.3);
+  animation: pulse-red 2s infinite;
+}
+
+.emergency-btn:hover { transform:scale(1.04); }
+
+@keyframes pulse-red {
+  0%,100%{ box-shadow:0 3px 10px rgba(192,57,43,0.3); }
+  50%{ box-shadow:0 3px 20px rgba(192,57,43,0.55); }
+}
+
+/* ── HERO ── */
+.hero {
+  text-align:center;
+  padding:52px 0 40px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background: var(--primary-soft);
+  border:1px solid rgba(10,124,92,0.2);
+  border-radius:100px;
+  padding:6px 18px;
+  font-size:13px; color:var(--primary);
+  margin-bottom:22px;
+  font-weight:600;
+}
+
+.hero-badge::before {
+  content:'';
+  width:7px; height:7px;
+  background:var(--primary);
+  border-radius:50%;
+  animation:blink 1.8s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+h1 {
+  font-family:'Amiri', serif;
+  font-size: clamp(28px, 5.5vw, 50px);
+  font-weight:700;
+  line-height:1.3;
+  color:var(--text);
+  margin-bottom:14px;
+}
+
+h1 span { color:var(--primary); }
+
+.hero-sub {
+  color:var(--muted);
+  font-size:15px;
+  max-width:520px;
+  margin:0 auto 36px;
+  line-height:1.8;
+}
+
+/* ── TABS ── */
+.tabs {
+  display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:32px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.tab {
+  background:var(--white);
+  border:2px solid var(--border);
+  border-radius:100px;
+  padding:9px 20px;
+  font-family:'Cairo',sans-serif;
+  font-size:14px; font-weight:600;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.tab:hover { border-color:var(--primary); color:var(--primary); }
+.tab.active {
+  background:var(--primary);
+  border-color:var(--primary);
+  color:white;
+  box-shadow:0 4px 14px rgba(10,124,92,0.25);
+}
+
+/* ── PAGES ── */
+.page { display:none; animation: fadeUp 0.4s ease both; }
+.page.active { display:block; }
+
+/* ── AI CHAT ── */
+.chat-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 4px 24px rgba(10,124,92,0.08);
+  margin-bottom:20px;
+}
+
+.chat-top {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  padding:18px 22px;
+  display:flex; align-items:center; gap:12px;
+}
+
+.ai-avatar {
+  width:44px; height:44px;
+  background:rgba(255,255,255,0.2);
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+
+.ai-info h3 { color:white; font-size:15px; font-weight:700; }
+.ai-info p  { color:rgba(255,255,255,0.75); font-size:12px; margin-top:2px; }
+
+.online-dot {
+  width:8px; height:8px;
+  background:#4ade80;
+  border-radius:50%;
+  margin-right:auto;
+  box-shadow:0 0 6px #4ade80;
+}
+
+.chat-msgs {
+  height:380px;
+  overflow-y:auto;
+  padding:20px;
+  display:flex; flex-direction:column; gap:14px;
+  background:var(--surface);
+}
+
+.chat-msgs::-webkit-scrollbar { width:4px; }
+.chat-msgs::-webkit-scrollbar-track { background:transparent; }
+.chat-msgs::-webkit-scrollbar-thumb { background:var(--border); border-radius:4px; }
+
+.msg {
+  max-width:82%;
+  padding:12px 16px;
+  border-radius:16px;
+  font-size:14px;
+  line-height:1.7;
+  animation: msgIn 0.3s ease;
+}
+
+@keyframes msgIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+.msg.ai {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:4px 16px 16px 16px;
+  align-self:flex-start;
+  color:var(--text);
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+
+.msg.user {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color:white;
+  border-radius:16px 4px 16px 16px;
+  align-self:flex-end;
+}
+
+.msg-sender {
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:5px;
+  opacity:0.7;
+  letter-spacing:0.3px;
+}
+
+.typing-indicator {
+  display:none;
+  align-items:center; gap:5px;
+  padding:12px 16px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:4px 16px 16px 16px;
+  align-self:flex-start;
+  width:70px;
+}
+
+.typing-indicator span {
+  width:7px; height:7px;
+  background:var(--muted);
+  border-radius:50%;
+  animation:bounce 1.2s infinite;
+}
+.typing-indicator span:nth-child(2){animation-delay:0.2s;}
+.typing-indicator span:nth-child(3){animation-delay:0.4s;}
+
+@keyframes bounce { 0%,80%,100%{transform:translateY(0);} 40%{transform:translateY(-6px);} }
+
+.quick-btns {
+  padding:12px 20px;
+  display:flex; gap:8px; flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  background:var(--surface);
+}
+
+.quick-btn {
+  background:var(--primary-soft);
+  border:1px solid rgba(10,124,92,0.2);
+  border-radius:100px;
+  padding:6px 13px;
+  font-family:'Cairo',sans-serif;
+  font-size:12px; color:var(--primary); font-weight:600;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.quick-btn:hover { background:var(--primary); color:white; }
+
+.chat-input-row {
+  padding:16px 20px;
+  display:flex; gap:10px;
+  border-top:1px solid var(--border);
+  background:var(--white);
+}
+
+.chat-input {
+  flex:1;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 16px;
+  font-family:'Cairo',sans-serif;
+  font-size:14px; color:var(--text);
+  outline:none; resize:none;
+  direction:rtl;
+  transition:border-color 0.2s;
+  max-height:100px;
+}
+.chat-input:focus { border-color:var(--primary); }
+.chat-input::placeholder { color:var(--muted); }
+
+.send-btn {
+  width:46px; height:46px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border:none; border-radius:12px;
+  color:white; font-size:18px;
+  cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.send-btn:hover { transform:scale(1.08); box-shadow:0 4px 14px rgba(10,124,92,0.35); }
+.send-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+.disclaimer {
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  padding:10px 20px 14px;
+  background:var(--white);
+  border-top:1px solid var(--border);
+}
+
+/* ── INFO CARDS ── */
+.section-title {
+  font-family:'Amiri',serif;
+  font-size:24px; font-weight:700;
+  color:var(--primary);
+  margin-bottom:6px;
+}
+
+.section-sub { color:var(--muted); font-size:14px; margin-bottom:24px; line-height:1.6; }
+
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+  gap:16px;
+  margin-bottom:30px;
+}
+
+.info-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+}
+
+.info-card::before {
+  content:'';
+  position:absolute; top:0; right:0;
+  width:4px; height:100%;
+}
+
+.info-card.green::before { background:var(--primary); }
+.info-card.blue::before  { background:var(--accent); }
+.info-card.gold::before  { background:var(--gold); }
+.info-card.red::before   { background:var(--danger); }
+
+.info-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(10,124,92,0.12);
+  border-color:var(--primary);
+}
+
+.card-icon { font-size:32px; margin-bottom:12px; }
+.card-title { font-size:16px; font-weight:700; margin-bottom:6px; }
+.card-desc  { font-size:13px; color:var(--muted); line-height:1.6; }
+.card-tag {
+  display:inline-block;
+  margin-top:10px;
+  font-size:11px; font-weight:700;
+  padding:3px 10px; border-radius:100px;
+  letter-spacing:0.3px;
+}
+
+.tag-green { background:var(--primary-soft); color:var(--primary); }
+.tag-blue  { background:var(--accent-soft);  color:var(--accent); }
+.tag-gold  { background:var(--gold-soft);    color:var(--gold); }
+.tag-red   { background:var(--danger-soft);  color:var(--danger); }
+
+/* Detail modal */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index:200;
+  display:none;
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+.modal-overlay.open { display:flex; animation:fadeIn 0.2s ease; }
+
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+.modal {
+  background:var(--white);
+  border-radius:20px;
+  max-width:600px; width:100%;
+  max-height:85vh; overflow-y:auto;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp { from{transform:translateY(30px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+
+.modal-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  padding:22px 24px;
+  border-radius:20px 20px 0 0;
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:12px;
+}
+
+.modal-header h2 { color:white; font-size:20px; font-family:'Amiri',serif; }
+.modal-header p  { color:rgba(255,255,255,0.8); font-size:13px; margin-top:4px; }
+
+.modal-close {
+  background:rgba(255,255,255,0.2);
+  border:none; border-radius:8px;
+  width:34px; height:34px;
+  color:white; font-size:18px;
+  cursor:pointer; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.2s;
+}
+.modal-close:hover { background:rgba(255,255,255,0.35); }
+
+.modal-body { padding:24px; }
+
+.modal-section { margin-bottom:20px; }
+.modal-section h4 {
+  font-size:15px; font-weight:700;
+  color:var(--primary); margin-bottom:8px;
+  display:flex; align-items:center; gap:6px;
+}
+
+.modal-section p, .modal-section li {
+  font-size:14px; color:var(--text); line-height:1.8;
+}
+
+.modal-section ul { padding-right:18px; }
+.modal-section li { margin-bottom:4px; }
+
+.warning-box {
+  background:var(--danger-soft);
+  border:1px solid rgba(192,57,43,0.2);
+  border-radius:10px;
+  padding:12px 16px;
+  font-size:13px; color:var(--danger);
+  display:flex; gap:10px; align-items:flex-start;
+  margin-top:16px;
+}
+
+/* ── TIPS ── */
+.tips-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+  gap:16px;
+  margin-bottom:30px;
+}
+
+.tip-card {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  transition:all 0.2s;
+}
+
+.tip-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(10,124,92,0.1); }
+
+.tip-icon { font-size:30px; margin-bottom:12px; }
+.tip-title { font-size:15px; font-weight:700; margin-bottom:8px; color:var(--text); }
+.tip-text  { font-size:13px; color:var(--muted); line-height:1.7; }
+
+.tip-steps {
+  margin-top:10px;
+  display:flex; flex-direction:column; gap:6px;
+}
+
+.tip-step {
+  display:flex; align-items:center; gap:8px;
+  font-size:13px; color:var(--text);
+}
+
+.step-dot {
+  width:20px; height:20px; min-width:20px;
+  background:var(--primary-soft);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700; color:var(--primary);
+}
+
+/* ── EMERGENCY ── */
+.emer-card {
+  background:var(--white);
+  border:2px solid var(--danger);
+  border-radius:18px;
+  padding:28px;
+  margin-bottom:20px;
+  text-align:center;
+}
+
+.emer-icon { font-size:48px; margin-bottom:14px; }
+.emer-title { font-family:'Amiri',serif; font-size:22px; font-weight:700; color:var(--danger); margin-bottom:8px; }
+.emer-desc  { color:var(--muted); font-size:14px; line-height:1.7; margin-bottom:20px; }
+
+.emer-numbers {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+
+.emer-num {
+  background:var(--danger-soft);
+  border:1px solid rgba(192,57,43,0.2);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+}
+
+.emer-num-icon { font-size:24px; margin-bottom:6px; }
+.emer-num-name { font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px; }
+.emer-num-val  {
+  font-size:22px; font-weight:900;
+  color:var(--danger);
+  letter-spacing:1px;
+  direction:ltr;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align:center;
+  padding:32px 0 24px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid var(--border);
+  margin-top:30px;
+}
+
+footer strong { color:var(--primary); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+
+@media(max-width:560px){
+  .tabs { gap:6px; }
+  .tab  { padding:7px 14px; font-size:13px; }
+  .info-grid, .tips-grid { grid-template-columns:1fr; }
+  .emer-numbers { grid-template-columns:1fr 1fr; }
+  h1 { font-size:26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">🩺</div>
+      <div class="logo-text">
+        <div class="logo-name">علاج الإدمان</div>
+        <div class="logo-sub">مساعدك الطبي الذكي</div>
+      </div>
+    </div>
+    <button class="emergency-btn" onclick="openTab('emer')">
+      🚨 طوارئ
+    </button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🤖 مدعوم بالذكاء الاصطناعي الطبي</div>
+    <h1>طريقك نحو<br><span>التعافي يبدأ هنا</span></h1>
+    <p class="hero-sub">معلومات طبية موثوقة، دعم نفسي، ومساعد ذكي متاح على مدار الساعة لمساعدتك أو مساعدة أحبائك في رحلة التعافي من الإدمان</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('chat')">🤖 المساعد الذكي</button>
+    <button class="tab" onclick="openTab('info')">💊 أنواع الإدمان</button>
+    <button class="tab" onclick="openTab('tips')">🧘 دعم التعافي</button>
+    <button class="tab" onclick="openTab('emer')">🚨 طوارئ</button>
+  </div>
+
+  <!-- PAGE: CHAT -->
+  <div class="page active" id="page-chat">
+    <div class="chat-card">
+      <div class="chat-top">
+        <div class="ai-avatar">🩺</div>
+        <div class="ai-info">
+          <h3>د. علاج — المساعد الطبي</h3>
+          <p>متخصص في الإدمان والصحة النفسية</p>
+        </div>
+        <div class="online-dot"></div>
+      </div>
+
+      <div class="chat-msgs" id="chatMsgs">
+        <div class="msg ai">
+          <div class="msg-sender">🩺 د. علاج</div>
+          السلام عليكم، أنا مساعدك الطبي المتخصص في الإدمان وسبل التعافي. يمكنني مساعدتك في:
+          <br><br>
+          • معلومات عن أنواع الإدمان وأعراضه<br>
+          • طرق العلاج والتعافي المتاحة<br>
+          • نصائح للدعم النفسي والعائلي<br>
+          • إرشادات لمساعدة أحبائك<br>
+          <br>
+          كيف يمكنني مساعدتك اليوم؟ 💚
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="quickSend('ما هي أعراض الإدمان؟')">أعراض الإدمان</button>
+        <button class="quick-btn" onclick="quickSend('كيف أساعد شخصاً مدمناً؟')">مساعدة المدمن</button>
+        <button class="quick-btn" onclick="quickSend('ما هي مراحل التعافي؟')">مراحل التعافي</button>
+        <button class="quick-btn" onclick="quickSend('ما هو علاج إدمان الكحول؟')">إدمان الكحول</button>
+        <button class="quick-btn" onclick="quickSend('كيف أتعامل مع الانتكاسة؟')">الانتكاسة</button>
+      </div>
+
+      <div class="chat-input-row">
+        <textarea class="chat-input" id="chatInput" placeholder="اكتب سؤالك الطبي هنا..." rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMsg()">⬆</button>
+      </div>
+      <div class="disclaimer">⚕️ هذا المساعد للتثقيف الصحي فقط — في حالات الطوارئ اتصل بالإسعاف فوراً</div>
+    </div>
+  </div>
+
+  <!-- PAGE: INFO -->
+  <div class="page" id="page-info">
+    <div class="section-title">💊 أنواع الإدمان وعلاجها</div>
+    <p class="section-sub">اضغط على أي نوع لمعرفة الأعراض والعلاج بالتفصيل</p>
+
+    <div class="info-grid">
+      <div class="info-card green" onclick="openModal('drugs')">
+        <div class="card-icon">💉</div>
+        <div class="card-title">إدمان المخدرات</div>
+        <div class="card-desc">الهيروين، الكوكايين، القات، الأفيون وغيرها من المواد المخدرة</div>
+        <div class="card-tag tag-green">علاج متاح</div>
+      </div>
+      <div class="info-card blue" onclick="openModal('alcohol')">
+        <div class="card-icon">🍺</div>
+        <div class="card-title">إدمان الكحول</div>
+        <div class="card-desc">الاعتماد على الكحول وتأثيره على الصحة الجسدية والنفسية</div>
+        <div class="card-tag tag-blue">شائع ومعالج</div>
+      </div>
+      <div class="info-card gold" onclick="openModal('meds')">
+        <div class="card-icon">💊</div>
+        <div class="card-title">إدمان الأدوية</div>
+        <div class="card-desc">المسكنات والمهدئات والأدوية الموصوفة المستخدمة بشكل مفرط</div>
+        <div class="card-tag tag-gold">يحتاج متابعة</div>
+      </div>
+      <div class="info-card red" onclick="openModal('smoke')">
+        <div class="card-icon">🚬</div>
+        <div class="card-title">إدمان التدخين</div>
+        <div class="card-desc">النيكوتين والتبغ بجميع أشكاله بما في ذلك السجائر الإلكترونية</div>
+        <div class="card-tag tag-red">قابل للعلاج</div>
+      </div>
+      <div class="info-card blue" onclick="openModal('digital')">
+        <div class="card-icon">📱</div>
+        <div class="card-title">الإدمان الرقمي</div>
+        <div class="card-desc">إدمان الهاتف، الألعاب الإلكترونية، وسائل التواصل الاجتماعي</div>
+        <div class="card-tag tag-blue">سلوكي</div>
+      </div>
+      <div class="info-card gold" onclick="openModal('gambling')">
+        <div class="card-icon">🎰</div>
+        <div class="card-title">إدمان القمار</div>
+        <div class="card-desc">القمار المرضي والمراهنات وتأثيره على الحياة الأسرية والمالية</div>
+        <div class="card-tag tag-gold">سلوكي</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: TIPS -->
+  <div class="page" id="page-tips">
+    <div class="section-title">🧘 دعم التعافي والصحة النفسية</div>
+    <p class="section-sub">نصائح علمية مدروسة لمساعدتك في رحلة التعافي</p>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🧠</div>
+        <div class="tip-title">فهم مراحل التعافي</div>
+        <div class="tip-text">التعافي رحلة تمر بمراحل متعددة، كل مرحلة لها متطلباتها:</div>
+        <div class="tip-steps">
+          <div class="tip-step"><div class="step-dot">1</div> مرحلة الإنكار — لا تدرك المشكلة</div>
+          <div class="tip-step"><div class="step-dot">2</div> مرحلة التفكير — البدء بالإدراك</div>
+          <div class="tip-step"><div class="step-dot">3</div> مرحلة الاستعداد — القرار بالتغيير</div>
+          <div class="tip-step"><div class="step-dot">4</div> مرحلة العمل — طلب العلاج</div>
+          <div class="tip-step"><div class="step-dot">5</div> مرحلة الاستمرار — الحفاظ على التعافي</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🫂</div>
+        <div class="tip-title">الدعم الأسري</div>
+        <div class="tip-text">دور العائلة حاسم في عملية التعافي:</div>
+        <div class="tip-steps">
+          <div class="tip-step"><div class="step-dot">✓</div> تجنب اللوم والتقريع المستمر</div>
+          <div class="tip-step"><div class="step-dot">✓</div> حضور جلسات العلاج الأسري</div>
+          <div class="tip-step"><div class="step-dot">✓</div> وضع حدود واضحة وصحية</div>
+          <div class="tip-step"><div class="step-dot">✓</div> الاحتفال بكل تقدم مهما صغر</div>
+          <div class="tip-step"><div class="step-dot">✓</div> الاعتناء بصحتك النفسية أيضاً</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🏃</div>
+        <div class="tip-title">نمط حياة صحي</div>
+        <div class="tip-text">تغييرات يومية تدعم التعافي بشكل كبير:</div>
+        <div class="tip-steps">
+          <div class="tip-step"><div class="step-dot">✓</div> ممارسة الرياضة 30 دقيقة يومياً</div>
+          <div class="tip-step"><div class="step-dot">✓</div> النوم 7-8 ساعات منتظمة</div>
+          <div class="tip-step"><div class="step-dot">✓</div> تناول وجبات متوازنة</div>
+          <div class="tip-step"><div class="step-dot">✓</div> تجنب البيئات المحفزة للانتكاسة</div>
+          <div class="tip-step"><div class="step-dot">✓</div> اكتساب هوايات جديدة إيجابية</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🧘</div>
+        <div class="tip-title">إدارة التوتر والرغبة</div>
+        <div class="tip-text">تقنيات علمية للتعامل مع الرغبة الشديدة:</div>
+        <div class="tip-steps">
+          <div class="tip-step"><div class="step-dot">✓</div> التنفس العميق (4-7-8 ثانية)</div>
+          <div class="tip-step"><div class="step-dot">✓</div> التأمل اليقظ 10 دقائق يومياً</div>
+          <div class="tip-step"><div class="step-dot">✓</div> الاتصال بشخص داعم فوراً</div>
+          <div class="tip-step"><div class="step-dot">✓</div> مغادرة المكان المحفز فوراً</div>
+          <div class="tip-step"><div class="step-dot">✓</div> كتابة المشاعر في يوميات</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🩺</div>
+        <div class="tip-title">أنواع العلاج المتاح</div>
+        <div class="tip-text">خيارات العلاج المتعارف عليها طبياً:</div>
+        <div class="tip-steps">
+          <div class="tip-step"><div class="step-dot">✓</div> العلاج بالتحدث (CBT)</div>
+          <div class="tip-step"><div class="step-dot">✓</div> العلاج الدوائي بإشراف طبيب</div>
+          <div class="tip-step"><div class="step-dot">✓</div> مجموعات الدعم (NA / AA)</div>
+          <div class="tip-step"><div class="step-dot">✓</div> إقامة علاجية (مراكز متخصصة)</div>
+          <div class="tip-step"><div class="step-dot">✓</div> العلاج النفسي الفردي والجماعي</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">💪</div>
+        <div class="tip-title">التعامل مع الانتكاسة</div>
+        <div class="tip-text">الانتكاسة ليست فشلاً — بل جزء طبيعي من الرحلة:</div>
+        <div class="tip-steps">
+          <div class="tip-step"><div class="step-dot">✓</div> لا تلوم نفسك بقسوة</div>
+          <div class="tip-step"><div class="step-dot">✓</div> تواصل مع معالجك فوراً</div>
+          <div class="tip-step"><div class="step-dot">✓</div> حلل ما أدى للانتكاسة</div>
+          <div class="tip-step"><div class="step-dot">✓</div> عدّل خطة العلاج</div>
+          <div class="tip-step"><div class="step-dot">✓</div> تذكر كل تقدم حققته</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: EMERGENCY -->
+  <div class="page" id="page-emer">
+    <div class="emer-card">
+      <div class="emer-icon">🚨</div>
+      <div class="emer-title">أرقام الطوارئ والمساعدة الفورية</div>
+      <div class="emer-desc">في حالة الخطر الفوري أو الجرعة الزائدة اتصل بالإسعاف فوراً.<br>لا تتردد — حياتك أغلى شيء.</div>
+
+      <div class="emer-numbers">
+        <div class="emer-num">
+          <div class="emer-num-icon">🚑</div>
+          <div class="emer-num-name">الإسعاف الجزائري</div>
+          <div class="emer-num-val">021 23 50 50</div>
+        </div>
+        <div class="emer-num">
+          <div class="emer-num-icon">🚒</div>
+          <div class="emer-num-name">الطوارئ الموحد</div>
+          <div class="emer-num-val">14</div>
+        </div>
+        <div class="emer-num">
+          <div class="emer-num-icon">👮</div>
+          <div class="emer-num-name">الشرطة</div>
+          <div class="emer-num-val">17</div>
+        </div>
+        <div class="emer-num">
+          <div class="emer-num-icon">🏥</div>
+          <div class="emer-num-name">الدرك الوطني</div>
+          <div class="emer-num-val">1055</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card green" style="margin-bottom:16px;">
+      <div class="card-icon">⚠️</div>
+      <div class="card-title">علامات الجرعة الزائدة — تصرف فوراً</div>
+      <div class="card-desc" style="margin-top:8px;">
+        🔴 فقدان الوعي أو صعوبة التنفس<br>
+        🔴 تشنجات أو ارتعاش شديد<br>
+        🔴 شحوب شديد أو زرقة الشفاه<br>
+        🔴 عدم الاستجابة للمناداة<br>
+        🔴 ضربات قلب غير منتظمة<br><br>
+        <strong style="color:var(--danger)">→ اتصل بـ 021 23 50 50 فوراً ولا تتركه وحيداً</strong>
+      </div>
+    </div>
+
+    <div class="info-card blue">
+      <div class="card-icon">💙</div>
+      <div class="card-title">الدعم النفسي الفوري</div>
+      <div class="card-desc" style="margin-top:8px;">
+        إذا كنت تفكر في إيذاء نفسك أو تمر بأزمة نفسية:<br><br>
+        • تحدث مع شخص تثق به الآن<br>
+        • توجه لأقرب مستشفى أو طوارئ<br>
+        • استخدم المساعد الذكي أعلاه للتحدث<br><br>
+        <strong style="color:var(--accent)">تذكر: طلب المساعدة شجاعة وليس ضعفاً 💙</strong>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end wrap -->
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div>
+        <h2 id="modalTitle">العنوان</h2>
+        <p id="modalSub">التفاصيل</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>علاج الإدمان AI</strong> — للتثقيف الصحي فقط · استشر طبيباً متخصصاً دائماً<br>
+  <span style="margin-top:4px;display:block;">طوارئ: <strong>021 23 50 50</strong> · إسعاف: <strong>14</strong></span>
+</footer>
+
+<script>
+// ── Tabs ─────────────────────────────────────────────────
+function openTab(id) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    const ids = ['chat','info','tips','emer'];
+    t.classList.toggle('active', ids[i] === id);
+  });
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── Chat ─────────────────────────────────────────────────
+function quickSend(txt) {
+  document.getElementById('chatInput').value = txt;
+  sendMsg();
+}
+
+async function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  appendMsg('user', msg);
+  input.value = '';
+  input.style.height = 'auto';
+
+  const sendBtn = document.getElementById('sendBtn');
+  sendBtn.disabled = true;
+
+  const typing = document.getElementById('typingIndicator');
+  typing.style.display = 'flex';
+  scrollChat();
+
+  const systemPrompt = `أنت "د. علاج"، مساعد طبي متخصص في الإدمان والصحة النفسية باللغة العربية.
+مهمتك: تقديم معلومات طبية موثوقة ودعم نفسي للأشخاص الذين يعانون من الإدمان أو ذويهم.
+
+قواعد مهمة:
+- أجب دائماً بالعربية بأسلوب دافئ وإنساني
+- لا تقدم وصفات طبية محددة
+- في حالات الطوارئ أو خطر الانتكاسة: أحل المستخدم فوراً للاتصال بـ 021 23 50 50
+- قدم معلومات دقيقة عن الأعراض والعلاج وطرق التعافي
+- كن داعماً وغير محكوم عليه
+- أجب باختصار ووضوح (3-5 جمل عادةً)`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content.map(b => b.text || '').join('').trim();
+    typing.style.display = 'none';
+    appendMsg('ai', reply);
+  } catch(e) {
+    typing.style.display = 'none';
+    appendMsg('ai', '⚠️ عذراً، حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى. في حالات الطوارئ اتصل بـ 021 23 50 50');
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+function appendMsg(role, text) {
+  const msgs = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  if (role === 'ai') div.innerHTML = '<div class="msg-sender">🩺 د. علاج</div>' + text.replace(/\n/g,'<br>');
+  else div.innerHTML = '<div class="msg-sender" style="text-align:left">أنت</div>' + text;
+  const typing = document.getElementById('typingIndicator');
+  msgs.insertBefore(div, typing);
+  scrollChat();
+}
+
+function scrollChat() {
+  const msgs = document.getElementById('chatMsgs');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// auto-resize textarea
+document.addEventListener('DOMContentLoaded', () => {
+  const ta = document.getElementById('chatInput');
+  ta.addEventListener('input', () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 100) + 'px';
+  });
+});
+
+// ── Modals ────────────────────────────────────────────────
+const modalData = {
+  drugs: {
+    title: '💉 إدمان المخدرات',
+    sub: 'الهيروين، الكوكايين، القات، الأفيون',
+    body: `
+      <div class="modal-section">
+        <h4>🔴 الأعراض الشائعة</h4>
+        <ul>
+          <li>رغبة شديدة ومستمرة في تناول المادة</li>
+          <li>أعراض انسحابية عند التوقف (تعرق، قشعريرة، ألم)</li>
+          <li>تدهور في العلاقات الاجتماعية والعمل</li>
+          <li>إهمال المسؤوليات والنظافة الشخصية</li>
+          <li>تغيرات حادة في المزاج والسلوك</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4>💊 طرق العلاج</h4>
+        <ul>
+          <li>العلاج بالأدوية البديلة تحت إشراف طبي (ميثادون، بيوبرينورفين)</li>
+          <li>إزالة التسمم الطبي في مراكز متخصصة</li>
+          <li>العلاج السلوكي المعرفي (CBT)</li>
+          <li>الإقامة في مراكز إعادة التأهيل</li>
+          <li>مجموعات الدعم والمتابعة طويلة الأمد</li>
+        </ul>
+      </div>
+      <div class="warning-box">⚠️ لا تتوقف عن المخدرات فجأة دون إشراف طبي — قد يكون خطيراً. تواصل مع طبيب أولاً.</div>
+    `
+  },
+  alcohol: {
+    title: '🍺 إدمان الكحول',
+    sub: 'الاعتماد على الكحول',
+    body: `
+      <div class="modal-section">
+        <h4>🔴 الأعراض</h4>
+        <ul>
+          <li>الحاجة لشرب كميات أكبر لتحقيق نفس الأثر</li>
+          <li>أعراض انسحابية (رعشة، قلق، تعرق)</li>
+          <li>الشرب صباحاً أو في أوقات غير مناسبة</li>
+          <li>فقدان السيطرة على الكمية المتناولة</li>
+          <li>مشاكل في الكبد والجهاز العصبي</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4>💊 العلاج</h4>
+        <ul>
+          <li>إزالة التسمم بإشراف طبي</li>
+          <li>أدوية مضادة للرغبة (نالتريكسون، أكامبروسات)</li>
+          <li>مجموعات مجهولي الكحوليين (AA)</li>
+          <li>العلاج النفسي السلوكي</li>
+        </ul>
+      </div>
+      <div class="warning-box">⚠️ التوقف المفاجئ عن الكحول قد يسبب نوبات خطيرة. يجب الإشراف الطبي.</div>
+    `
+  },
+  meds: {
+    title: '💊 إدمان الأدوية',
+    sub: 'المسكنات والمهدئات',
+    body: `
+      <div class="modal-section">
+        <h4>🔴 الأكثر شيوعاً</h4>
+        <ul>
+          <li>المسكنات الأفيونية (ترامادول، كودين)</li>
+          <li>المهدئات والمنومات (ديازيبام)</li>
+          <li>أدوية ADHD (ريتالين)</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4>💊 العلاج</h4>
+        <ul>
+          <li>التخفيض التدريجي للجرعة بإشراف طبي</li>
+          <li>استبدال الدواء بأدوية أقل إدماناً</li>
+          <li>العلاج النفسي لمعالجة السبب الجذري</li>
+          <li>المتابعة الطبية المنتظمة</li>
+        </ul>
+      </div>
+      <div class="warning-box">⚠️ لا تتوقف عن الدواء وحدك — تحدث مع طبيبك لوضع خطة تخفيض آمنة.</div>
+    `
+  },
+  smoke: {
+    title: '🚬 إدمان التدخين',
+    sub: 'النيكوتين والتبغ',
+    body: `
+      <div class="modal-section">
+        <h4>📊 الحقائق</h4>
+        <p>النيكوتين من أكثر المواد إدماناً، لكن التوقف ممكن بالدعم المناسب. 70% من المدخنين يريدون الإقلاع.</p>
+      </div>
+      <div class="modal-section">
+        <h4>💊 طرق الإقلاع</h4>
+        <ul>
+          <li>العلاج بالنيكوتين البديل (لصقات، علكة)</li>
+          <li>أدوية الإقلاع (فارينيكلين / بوبروبيون)</li>
+          <li>العلاج السلوكي وتحديد المحفزات</li>
+          <li>تطبيقات الإقلاع الذكية</li>
+          <li>مجموعات الدعم</li>
+        </ul>
+      </div>
+    `
+  },
+  digital: {
+    title: '📱 الإدمان الرقمي',
+    sub: 'الهاتف والألعاب ووسائل التواصل',
+    body: `
+      <div class="modal-section">
+        <h4>🔴 العلامات</h4>
+        <ul>
+          <li>قضاء أكثر من 6 ساعات يومياً على الهاتف</li>
+          <li>القلق عند عدم الوصول للهاتف</li>
+          <li>إهمال العلاقات الحقيقية والواجبات</li>
+          <li>اضطرابات النوم بسبب الشاشات</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4>💊 العلاج</h4>
+        <ul>
+          <li>تحديد أوقات محددة للاستخدام</li>
+          <li>تفعيل أدوات وقت الشاشة</li>
+          <li>استبدال الوقت الرقمي بأنشطة حقيقية</li>
+          <li>العلاج النفسي السلوكي</li>
+        </ul>
+      </div>
+    `
+  },
+  gambling: {
+    title: '🎰 إدمان القمار',
+    sub: 'القمار المرضي والمراهنات',
+    body: `
+      <div class="modal-section">
+        <h4>🔴 الأعراض</h4>
+        <ul>
+          <li>التفكير المستمر في القمار والمراهنات</li>
+          <li>القمار بمبالغ متزايدة لتحقيق نفس الإثارة</li>
+          <li>الكذب على الأسرة بشأن الخسائر</li>
+          <li>الاستدانة لتمويل القمار</li>
+          <li>محاولات فاشلة للتوقف</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4>💊 العلاج</h4>
+        <ul>
+          <li>العلاج السلوكي المعرفي (CBT)</li>
+          <li>مجموعات مجهولي المقامرين (GA)</li>
+          <li>الحجب الذاتي عن مواقع القمار</li>
+          <li>الدعم المالي والتخطيط لسداد الديون</li>
+          <li>العلاج الأسري</li>
+        </ul>
+      </div>
+    `
+  }
+};
+
+function openModal(id) {
+  const d = modalData[id];
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalSub').textContent = d.sub;
+  document.getElementById('modalBody').innerHTML = d.body;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+</script>
+</body>
+</html>
